@@ -1,0 +1,22 @@
+# Local environment files — never commit these
+.env
+.env.*
+*.keystore
+*.jks
+*.pem
+*.key
+
+# Dependencies / build output (this project has none, kept for safety)
+node_modules/
+dist/
+build/
+
+# Editor and OS noise
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
