@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PoliFocus — a free Pomodoro focus timer with tasks, session stats and streaks. Data stays on your device.">
+  <meta name="theme-color" content="#14264C">
+  <title>PoliFocus — Pomodoro Focus Timer</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#timer-heading">Skip to timer</a>
+
+  <header class="site-header">
+    <div class="brand">
+      <img class="brand-icon" src="icon.svg" alt="" width="34" height="34">
+      <div>
+        <p class="brand-name">PoliFocus</p>
+        <p class="brand-tag">Focus, one session at a time</p>
+      </div>
+    </div>
+    <button id="theme-toggle" class="btn btn-ghost" type="button" aria-pressed="false">
+      <span id="theme-toggle-label">Dark theme</span>
+    </button>
+  </header>
+
+  <main class="layout">
+    <!-- Timer -->
+    <section class="card timer-card" aria-labelledby="timer-heading">
+      <h1 id="timer-heading" class="sr-only">Pomodoro timer</h1>
+
+      <div class="mode-tabs" role="tablist" aria-label="Timer mode">
+        <button class="mode-tab is-active" type="button" role="tab" aria-selected="true"
+                data-mode="focus" id="tab-focus">Focus</button>
+        <button class="mode-tab" type="button" role="tab" aria-selected="false"
+                data-mode="shortBreak" id="tab-shortBreak">Short break</button>
+        <button class="mode-tab" type="button" role="tab" aria-selected="false"
+                data-mode="longBreak" id="tab-longBreak">Long break</button>
+      </div>
+
+      <p class="active-task" id="active-task-label">No task selected</p>
+
+      <div class="timer-face" id="timer-face">
+        <p class="timer-time" id="timer-time" aria-hidden="true">25:00</p>
+        <p class="timer-mode" id="timer-mode-label">Ready to focus</p>
+      </div>
+      <p class="sr-only" role="timer" aria-live="off" id="timer-sr">25 minutes remaining</p>
+
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="cycle-dots" id="cycle-dots" aria-label="Focus sessions completed in this cycle"></div>
+
+      <div class="timer-controls">
+        <button id="start-pause" class="btn btn-primary btn-large" type="button">Start</button>
+        <button id="reset" class="btn" type="button">Reset</button>
+        <button id="skip" class="btn" type="button">Skip</button>
+      </div>
+
+      <p class="status-line" id="status-line" aria-live="polite"></p>
+    </section>
+
+    <!-- Tasks -->
+    <section class="card" aria-labelledby="tasks-heading">
+      <div class="card-head">
+        <h2 id="tasks-heading">Tasks</h2>
+        <p class="card-note" id="tasks-summary"></p>
+      </div>
+
+      <form id="task-form" class="task-form" novalidate>
+        <div class="field field-grow">
+          <label for="task-title">New task</label>
+          <input id="task-title" name="title" type="text" maxlength="120"
+                 placeholder="What are you working on?" autocomplete="off" required>
+        </div>
+        <div class="field field-estimate">
+          <label for="task-estimate">Est. pomodoros</label>
+          <input id="task-estimate" name="estimate" type="number" min="1" max="20" step="1" value="1">
+        </div>
+        <button class="btn btn-primary" type="submit">Add task</button>
+      </form>
+      <p class="form-error" id="task-error" aria-live="polite"></p>
+
+      <ul class="task-list" id="task-list"></ul>
+      <p class="empty-note" id="tasks-empty">No tasks yet. Add one above, select it, then start the timer.</p>
+    </section>
+
+    <!-- Stats -->
+    <section class="card" aria-labelledby="stats-heading">
+      <div class="card-head">
+        <h2 id="stats-heading">Your focus</h2>
+        <p class="card-note">Stored only on this device</p>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat">
+          <p class="stat-value" id="stat-today-minutes">0m</p>
+          <p class="stat-label">Focused today</p>
+          <p class="stat-sub" id="stat-today-sessions">0 sessions</p>
+        </div>
+        <div class="stat">
+          <p class="stat-value" id="stat-week-minutes">0m</p>
+          <p class="stat-label">Last 7 days</p>
+          <p class="stat-sub" id="stat-week-sessions">0 sessions</p>
+        </div>
+        <div class="stat">
+          <p class="stat-value" id="stat-streak">0</p>
+          <p class="stat-label">Day streak</p>
+          <p class="stat-sub" id="stat-longest-streak">Longest: 0</p>
+        </div>
+        <div class="stat">
+          <p class="stat-value" id="stat-total-sessions">0</p>
+          <p class="stat-label">Total sessions</p>
+          <p class="stat-sub" id="stat-total-minutes">0m all time</p>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">Last 7 days</h3>
+      <div class="week-chart" id="week-chart" role="img"
+           aria-label="Bar chart of focused minutes for the last seven days"></div>
+    </section>
+
+    <!-- History -->
+    <section class="card" aria-labelledby="history-heading">
+      <div class="card-head">
+        <h2 id="history-heading">Session history</h2>
+        <button id="clear-history" class="btn btn-ghost btn-small" type="button">Clear history</button>
+      </div>
+      <ul class="history-list" id="history-list"></ul>
+      <p class="empty-note" id="history-empty">Completed sessions will appear here.</p>
+    </section>
+
+    <!-- Settings -->
+    <section class="card" aria-labelledby="settings-heading">
+      <div class="card-head">
+        <h2 id="settings-heading">Settings</h2>
+        <p class="card-note">Minutes, unless noted</p>
+      </div>
+
+      <form id="settings-form" class="settings-form" novalidate>
+        <div class="field">
+          <label for="setting-focus">Focus</label>
+          <input id="setting-focus" type="number" min="1" max="180" step="1">
+        </div>
+        <div class="field">
+          <label for="setting-short">Short break</label>
+          <input id="setting-short" type="number" min="1" max="60" step="1">
+        </div>
+        <div class="field">
+          <label for="setting-long">Long break</label>
+          <input id="setting-long" type="number" min="1" max="90" step="1">
+        </div>
+        <div class="field">
+          <label for="setting-interval">Long break after (sessions)</label>
+          <input id="setting-interval" type="number" min="2" max="12" step="1">
+        </div>
+        <label class="check-field" for="setting-auto-breaks">
+          <input id="setting-auto-breaks" type="checkbox">
+          <span>Start breaks automatically</span>
+        </label>
+        <label class="check-field" for="setting-auto-focus">
+          <input id="setting-auto-focus" type="checkbox">
+          <span>Start focus automatically</span>
+        </label>
+        <div class="settings-actions">
+          <button class="btn btn-primary" type="submit">Save settings</button>
+          <button class="btn" type="button" id="settings-reset">Restore defaults</button>
+        </div>
+      </form>
+      <p class="form-error" id="settings-error" aria-live="polite"></p>
+      <p class="form-ok" id="settings-ok" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>PoliFocus runs entirely in your browser. No account, no tracking — your tasks and
+       sessions never leave this device.</p>
+    <p>Keyboard: <kbd>Space</kbd> start / pause · <kbd>R</kbd> reset · <kbd>S</kbd> skip
+       (when not typing).</p>
+  </footer>
+
+  <script src="focus.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
