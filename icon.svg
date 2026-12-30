@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="PoliFocus">
+  <rect width="512" height="512" rx="96" fill="#14264C"/>
+  <!-- Timer ring -->
+  <circle cx="256" cy="272" r="150" fill="none" stroke="#FAF7F0" stroke-width="34"/>
+  <!-- Gold progress arc (three quarters of the ring) -->
+  <path d="M 256 122 A 150 150 0 1 1 106 272" fill="none" stroke="#C9A227"
+        stroke-width="34" stroke-linecap="round"/>
+  <!-- Hands -->
+  <path d="M 256 272 L 256 186" stroke="#FAF7F0" stroke-width="30" stroke-linecap="round"/>
+  <path d="M 256 272 L 322 308" stroke="#C9A227" stroke-width="30" stroke-linecap="round"/>
+  <circle cx="256" cy="272" r="22" fill="#C9A227"/>
+  <!-- Crown button -->
+  <rect x="216" y="52" width="80" height="34" rx="14" fill="#C9A227"/>
+  <rect x="242" y="82" width="28" height="34" fill="#FAF7F0"/>
+</svg>
